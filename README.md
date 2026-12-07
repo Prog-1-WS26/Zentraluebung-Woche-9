@@ -5,6 +5,48 @@ und Schafen simuliert wird. Die Wölfe und Schafe werden durch Kreise simuliert,
 Canvas bewegen. Wenn sie aufeinandertreffen, fresse die Wölfe die Schafe. Wölfe können verhungern,
 wenn sie lange kein Schaf gerissen haben und bleiben regungslos auf dem Canvas zurück.
 
+### Hilfsmethoden:
+
+Kollisionserkennung:
+```java
+private void handleCanvasBorderCollision() {
+  float currentRadius = body.getRadius();
+
+  if (body.getXPos() - currentRadius <= 0) {
+    body.setXPos(currentRadius);
+    movementX *= -1;
+  } else if (body.getXPos() + currentRadius >= WolvesAndSheep.CANVAS_WIDTH) {
+    body.setXPos(WolvesAndSheep.CANVAS_WIDTH - currentRadius);
+    movementX *= -1;
+  }
+
+  if (body.getYPos() - currentRadius <= 0) {
+    body.setYPos(currentRadius);
+    movementY *= -1;
+  } else if (body.getYPos() + currentRadius >= WolvesAndSheep.CANVAS_HEIGHT) {
+    body.setYPos(WolvesAndSheep.CANVAS_HEIGHT - currentRadius);
+    movementY *= -1;
+  }
+}
+```
+
+**Abstandserkennung zweier Kreise:**
+Um festzustellen, ob zwei Bälle kollidieren, können wir den Satz des Pythagoras verwenden. Zwei Bälle kollidieren, wenn der Abstand zwischen ihren beiden Mittelpunkten kleiner als die Summe ihrer Radien ist
+Ihr Code muss also zuerst den Abstand zwischen den beiden Kreisen auf der x- und y-Achse berechnen, hier dx und dy genannt.
+
+```java
+double dx = this.getXPos() - other.getXPos();
+double dy = this.getYPos() - other.getYPos();
+```
+
+Verwenden Sie nun den Satz des Pythagoras, um die Länge der Diagonalen zwischen den beiden Mittelpunkten zu berechnen:
+```java
+double distance = Math.sqrt(dx * dx + dy * dy);
+```
+Nun vergleichen Sie den Abstand distance mit der Summe der beiden Radien, und geben Sie den
+entsprechenden Wahrheitswert zurück.
+
+
 **Zwischenziel 1**:
 
 Auf dem Canvas erscheinen Schafe und Wölfe. Sie starten an zufälligen Positionen, bewegen sich mit zufälligen Geschwindigkeiten und prallen vom Canvas-Rand ab.
@@ -31,36 +73,25 @@ Die Kollision der Tiere wird erkannt. Treffen zwei Schafe aufeinander, gehen sie
 aus dem Weg. Treffen zwei Wölfe aufeinander, kommt es zum Kampf: Der größere gewinnt, der kleinere
 stirbt. Trifft ein Schaf auf einen Wolf, wird das Schaf gefressen und verschwindet vom Canvas, der Wolf
 wird größer.
-Tipp: Um die Kollision zwischen einzelnen Objekten (hier die Circles, die die Schafe und Wölfe repräsentieren) zu prüfen, kann die Methode hitTest() der GraphicsApp benutzt werden.
 
 f) Überschreibe die Methode zur Kollisionserkennung in deiner Klasse Sheep: Wenn zwei Schafe aufeinandertreffen, dann gehen sich beide aus dem Weg. Sie ändern also ihre Bewegungsrichtung in die entgegengesetzte Richtung.
 
-g) Überschreibe die Methode zur Kollisionserkennung in deiner Klasse Wolf: Wenn ein Wolf und ein anderer
-Wolf aufeinandertreffen, kommt es zum Kampf, den der größere der beiden Wölfe überlebt und der
-kleinere nicht. Färbe hierfür den Kreis des unterlegenen Wolfes weiß und den Rand des Kreises (Border)
-rot. Der unterlegene Wolf kann sich daraufhin nicht mehr bewegen und interagieren. Wenn ein Wolf
-und ein Schaf aufeinandertreffen, frisst der Wolf das Schaf und wird größer (z.B. Radius des Kreises des Schafes auf den
+g) Überschreibe die Methode zur Kollisionserkennung in deiner Klasse Wolf: Wenn ein Wolf und ein anderer Wolf aufeinandertreffen, kommt es zum Kampf, den der größere der beiden Wölfe überlebt und der kleinere nicht. Färbe hierfür den Kreis des unterlegenen Wolfes weiß und den Rand des Kreises (Border) rot. Der unterlegene Wolf kann sich daraufhin nicht mehr bewegen und interagieren. Wenn ein Wolf und ein Schaf aufeinandertreffen, frisst der Wolf das Schaf und wird größer (z.B. Radius des Kreises des Schafes auf den
 Radius des Kreises des Wolfs aufaddieren).
 
-h) Überschreibe die Methode zum Zeichnen in deiner Klasse Sheep: Wenn ein Schaf nicht mehr lebt, soll
-es nicht mehr auf dem Canvas erscheinen.
+h) Überschreibe die Methode zum Zeichnen in deiner Klasse Sheep: Wenn ein Schaf nicht mehr lebt, soll es nicht mehr auf dem Canvas erscheinen.
 
-i) Überschreibe die Methode zum Sterben und Bewegen in der Klasse Wolf: Wenn ein Wolf nicht mehr lebt,
-soll sein Körper weiß gefärbt werden und einen roten Rand bekommen. Der Wolf erscheint noch auf dem
-Canvas, bewegt sich jedoch nicht mehr und kann nicht mehr interagieren/kollidieren.
+i) Überschreibe die Methode zum Sterben und Bewegen in der Klasse Wolf: Wenn ein Wolf nicht mehr lebt, soll sein Körper weiß gefärbt werden und einen roten Rand bekommen. Der Wolf erscheint noch auf dem Canvas, bewegt sich jedoch nicht mehr und kann nicht mehr interagieren/kollidieren.
 
 **Zwischenziel 3**:
 
-Wölfe werden durch Hunger kleiner und sterben, wenn sie verhungert sind. Verändere
-existierende Methoden oder schreibe neue Methoden für dieses Verhalten.
+Wölfe werden durch Hunger kleiner und sterben, wenn sie verhungert sind. Verändere existierende Methoden oder schreibe neue Methoden für dieses Verhalten.
 
 j) Innerhalb eines festen Zeitintervalls, werden Wölfe, die kein Schaf gerissen haben, wegen Hunger
 kleiner (z.B. 10 % ihrer vorherigen Größe). Tipp: Nutze hierfür den draw-Loop, z.B.: Hat der Wolf 100
 draw-Aufrufe lang nichts gerissen, wird er kleiner.
 
-k) Wölfe, die zu lange kein Schaf gerissen haben, verhungern (z.B. Kreisradius ist kleiner als ein definierter
-Wert) und werden dann ebenfalls weiß gefärbt, mit einem roten Rand versehen und können sich weder
-bewegen noch interagieren.
+k) Wölfe, die zu lange kein Schaf gerissen haben, verhungern (z.B. Kreisradius ist kleiner als ein definierter Wert) und werden dann ebenfalls weiß gefärbt, mit einem roten Rand versehen und können sich weder bewegen noch interagieren.
 
 **Allgemeines, Hinweise und Tipps**
 
